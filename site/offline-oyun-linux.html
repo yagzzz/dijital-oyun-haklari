@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Offline oynayamama ve Linux/Steam Deck uyumsuzluğu sorunları hakkında detaylı bilgi.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Dijital Oyun Hakları">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>Offline & Linux - Dijital Oyun Hakları</title>
+    <link rel="canonical" href="https://dijitaloyunhaklari.org/offline-oyun-linux.html">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://dijitaloyunhaklari.org/sitemap.xml">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Offline & Linux - Dijital Oyun Hakları">
+    <meta property="og:description" content="Offline oynayamama, DRM ve Linux/Steam Deck uyumsuzluğu sorunlarının özeti.">
+    <meta property="og:url" content="https://dijitaloyunhaklari.org/offline-oyun-linux.html">
+    <meta property="og:site_name" content="Dijital Oyun Hakları">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "Offline & Linux - Dijital Oyun Hakları",
+            "url": "https://dijitaloyunhaklari.org/offline-oyun-linux.html",
+            "description": "Offline oynayamama ve Linux/Steam Deck uyumsuzluğu sorunları hakkında detaylı bilgi.",
+            "inLanguage": "tr-TR",
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": "Dijital Oyun Hakları",
+                "url": "https://dijitaloyunhaklari.org/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">🎮 Dijital Oyun Hakları</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="manifesto.html">Manifesto</a></li>
+                    <li><a href="imza-kampanyalari.html">Kampanyalar</a></li>
+                    <li><a href="kaynaklar.html">Kaynaklar</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Offline oynayamama + Linux/Steam Deck uyumsuzluğu</h1>
+        </section>
+
+        <div class="tldr">
+            <div class="tldr-label">TL;DR</div>
+            <p>Oyun motoru çalışsa bile launcher, DRM ve özellikle kernel anti-cheat Linux'ta duvara toslatabiliyor.</p>
+        </div>
+
+        <section>
+            <h3>Nokta atışı örnek: EA SPORTS FC™ 26 (Linux/Steam Deck)</h3>
+            <p><strong>Durum:</strong> Steam Deck'te "Unsupported" olarak geçiyor ve bunun ana nedeni olarak EA anti-cheat gösteriliyor.</p>
+            <ul>
+                <li>Steam Deck uyumluluğu: "Unsupported" (haber/rehber kaynakları bunu anti-cheat'e bağlıyor).</li>
+                <li>Topluluk taleği: En azından tek oyuncu/yerel modlar için anti-cheat'in devre dışı bırakılabilmesi.</li>
+            </ul>
+            <div class="callout">
+                <p>"Linux'ta rekabetçi anti-cheat" konusu teknik + tercih karışımı. Ama çözüm basit bir yerde başlıyor: <strong>Offline mod istisnası.</strong></p>
+            </div>
+        </section>
+
+        <section>
+            <h3>1) "Bilerek sorun çıkaran" tasarımlar</h3>
+            <ul>
+                <li>Kernel-seviyesi anti-cheat (Linux/Proton'da çalışmayacak şekilde kurgulanması)</li>
+                <li>Tek oyuncuda bile online doğrulama</li>
+                <li>Başlatıcıya (launcher) mecbur bırakma</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>2) Offline oynama neden bozuluyor?</h3>
+            <ul>
+                <li>DRM "ilk açılış" kontrolü</li>
+                <li>Hesap/token süresi dolması</li>
+                <li>Launcher güncelleme zorlaması</li>
+                <li>Sunucu kapandı → oyun kilitlendi</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>3) Linux oyun adaptasyonu (ne beklenir?)</h3>
+            <ul>
+                <li>Proton + test + "anti-cheat uyumluluğu" için iş birliği</li>
+                <li>En azından tek oyuncu/yerel modlar için Linux'a kapı</li>
+                <li>Steam Deck etiketi: net ve doğru olmalı</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>4) Ne yapılabilir?</h3>
+            <ul>
+                <li>Offline mod için "anti-cheat kapalı" profil</li>
+                <li>DRM'i offline'da kilitlemeyecek şekilde sınırlandırma</li>
+                <li>Sunucu kapatılacaksa: oyunu çalışır bırakma planı</li>
+            </ul>
+            <p>Konunun hukuki/tüketici tarafı için <a href="imza-kampanyalari.html">imza kampanyaları</a> sayfasına bak.</p>
+        </section>
+
+        <!-- Paylaş Butonları -->
+        <div class="share-buttons">
+            <span>📢 Paylaş:</span>
+            <a href="#" class="share-btn twitter" onclick="shareTwitter()" title="Twitter">𝕏</a>
+            <a href="#" class="share-btn facebook" onclick="shareFacebook()" title="Facebook">f</a>
+            <a href="#" class="share-btn reddit" onclick="shareReddit()" title="Reddit">r</a>
+            <a href="#" class="share-btn whatsapp" onclick="shareWhatsApp()" title="WhatsApp">w</a>
+            <a href="#" class="share-btn telegram" onclick="shareTelegram()" title="Telegram">t</a>
+            <a href="#" class="share-btn copy" onclick="copyLink()" title="Kopyala">🔗</a>
+        </div>
+
+        <div class="cta-links">
+            <a href="imza-kampanyalari.html" class="btn btn-primary">İmza kampanyalarına bak</a>
+            <a href="manifesto.html" class="btn btn-secondary">Manifesto'yu oku</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Sayfalar</h4>
+                    <a href="index.html">Anasayfa</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="imza-kampanyalari.html">İmza Kampanyaları</a>
+                    <a href="linux-kaynaklar.html">Linux Kaynakları</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İçerik</h4>
+                    <a href="blog.html">Blog</a>
+                    <a href="kaynaklar.html">Kaynaklar</a>
+                    <a href="offline-oyun-linux.html">Offline & Linux</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Yasal</h4>
+                    <a href="yasal-notlar.html">Yasal Notlar</a>
+                    <a href="gizlilik.html">Gizlilik</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    İletişim
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 dijitaloyunhaklari.org - Tüketici hakları için mücadele <a href=https://markalab.digital target="_blank"><b>Markalab.digital</b></a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+        // Paylaşım fonksiyonları
+        function getShareData() {
+            return {
+                url: encodeURIComponent(window.location.href),
+                title: encodeURIComponent(document.title),
+                text: encodeURIComponent('Offline oyun ve Linux uyumluluğu - Oyun hakları')
+            };
+        }
+        function shareTwitter() { const d = getShareData(); window.open(`https://twitter.com/intent/tweet?url=${d.url}&text=${d.text}`, '_blank', 'width=600,height=400'); }
+        function shareFacebook() { const d = getShareData(); window.open(`https://www.facebook.com/sharer/sharer.php?u=${d.url}`, '_blank', 'width=600,height=400'); }
+        function shareReddit() { const d = getShareData(); window.open(`https://reddit.com/submit?url=${d.url}&title=${d.title}`, '_blank', 'width=600,height=600'); }
+        function shareWhatsApp() { const d = getShareData(); window.open(`https://wa.me/?text=${d.title}%20${d.url}`, '_blank'); }
+        function shareTelegram() { const d = getShareData(); window.open(`https://t.me/share/url?url=${d.url}&text=${d.title}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✅ Link kopyalandı!')).catch(() => prompt('Linki kopyalayın:', window.location.href)); }
+    </script>
+</body>
+</html>

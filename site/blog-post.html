@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dijital Oyun Hakları Blog Yazısı">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Dijital Oyun Hakları">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>Blog Yazısı - Dijital Oyun Hakları</title>
+    <link rel="canonical" href="https://dijitaloyunhaklari.org/blog-post.html">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://dijitaloyunhaklari.org/sitemap.xml">
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="https://dijitaloyunhaklari.org/rss.xml">
+    <link rel="alternate" type="application/atom+xml" title="Atom" href="https://dijitaloyunhaklari.org/atom.xml">
+    <link rel="alternate" type="application/feed+json" title="JSON Feed" href="https://dijitaloyunhaklari.org/feed.json">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Blog Yazısı - Dijital Oyun Hakları">
+    <meta property="og:description" content="Dijital oyun hakları hakkında blog yazısı.">
+    <meta property="og:url" content="https://dijitaloyunhaklari.org/blog-post.html">
+    <meta property="og:site_name" content="Dijital Oyun Hakları">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="application/ld+json" id="post-schema"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">🎮 Dijital Oyun Hakları</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="manifesto.html">Manifesto</a></li>
+                    <li><a href="imza-kampanyalari.html">Kampanyalar</a></li>
+                    <li><a href="kaynaklar.html">Kaynaklar</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Floating Share Buttons -->
+        <div class="share-float" id="share-float">
+            <a href="#" class="share-btn twitter" onclick="shareTwitter()" title="Twitter">𝕏</a>
+            <a href="#" class="share-btn facebook" onclick="shareFacebook()" title="Facebook">f</a>
+            <a href="#" class="share-btn reddit" onclick="shareReddit()" title="Reddit">r</a>
+            <a href="#" class="share-btn whatsapp" onclick="shareWhatsApp()" title="WhatsApp">w</a>
+            <a href="#" class="share-btn telegram" onclick="shareTelegram()" title="Telegram">t</a>
+            <a href="#" class="share-btn copy" onclick="copyLink()" title="Kopyala">🔗</a>
+        </div>
+
+        <article class="blog-post" id="blog-post">
+            <div class="card">
+                <p>Yazı yükleniyor...</p>
+            </div>
+        </article>
+
+        <div class="cta-links">
+            <a href="blog.html" class="btn btn-secondary">← Tüm yazılara dön</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Sayfalar</h4>
+                    <a href="index.html">Anasayfa</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="imza-kampanyalari.html">İmza Kampanyaları</a>
+                    <a href="linux-kaynaklar.html">Linux Kaynakları</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İçerik</h4>
+                    <a href="blog.html">Blog</a>
+                    <a href="kaynaklar.html">Kaynaklar</a>
+                    <a href="offline-oyun-linux.html">Offline & Linux</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Yasal</h4>
+                    <a href="yasal-notlar.html">Yasal Notlar</a>
+                    <a href="gizlilik.html">Gizlilik</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    İletişim
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 dijitaloyunhaklari.org - Tüketici hakları için mücadele <a href=https://markalab.digital target="_blank"><b>Markalab.digital</b></a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+        // Paylaşım fonksiyonları
+        function getShareData() {
+            return {
+                url: encodeURIComponent(window.location.href),
+                title: encodeURIComponent(document.title),
+                text: encodeURIComponent(document.querySelector('meta[name="description"]')?.content || document.title)
+            };
+        }
+        function shareTwitter() { const d = getShareData(); window.open(`https://twitter.com/intent/tweet?url=${d.url}&text=${d.text}`, '_blank', 'width=600,height=400'); }
+        function shareFacebook() { const d = getShareData(); window.open(`https://www.facebook.com/sharer/sharer.php?u=${d.url}`, '_blank', 'width=600,height=400'); }
+        function shareReddit() { const d = getShareData(); window.open(`https://reddit.com/submit?url=${d.url}&title=${d.title}`, '_blank', 'width=600,height=600'); }
+        function shareWhatsApp() { const d = getShareData(); window.open(`https://wa.me/?text=${d.title}%20${d.url}`, '_blank'); }
+        function shareTelegram() { const d = getShareData(); window.open(`https://t.me/share/url?url=${d.url}&text=${d.title}`, '_blank'); }
+        function copyLink() { navigator.clipboard.writeText(window.location.href).then(() => alert('✅ Link kopyalandı!')).catch(() => prompt('Linki kopyalayın:', window.location.href)); }
+
+        function setMeta(name, content) {
+            let tag = document.querySelector(`meta[name="${name}"]`);
+            if (!tag) {
+                tag = document.createElement('meta');
+                tag.setAttribute('name', name);
+                document.head.appendChild(tag);
+            }
+            tag.setAttribute('content', content);
+        }
+
+        function setProperty(property, content) {
+            let tag = document.querySelector(`meta[property="${property}"]`);
+            if (!tag) {
+                tag = document.createElement('meta');
+                tag.setAttribute('property', property);
+                document.head.appendChild(tag);
+            }
+            tag.setAttribute('content', content);
+        }
+
+        function setCanonical(url) {
+            let link = document.querySelector('link[rel="canonical"]');
+            if (!link) {
+                link = document.createElement('link');
+                link.setAttribute('rel', 'canonical');
+                document.head.appendChild(link);
+            }
+            link.setAttribute('href', url);
+        }
+
+        function resolveBaseUrl(siteConfig) {
+            if (siteConfig?.baseUrl) return siteConfig.baseUrl.replace(/\/$/, '');
+            if (location.protocol.startsWith('http')) return `${location.protocol}//${location.host}`;
+            return 'https://dijitaloyunhaklari.org';
+        }
+
+        // URL'den slug parametresini al
+        function getSlug() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('slug');
+        }
+
+        // Blog yazısını yükle
+        async function loadPost() {
+            const slug = getSlug();
+            
+            if (!slug) {
+                window.location.href = 'blog.html';
+                return;
+            }
+
+            try {
+                const response = await fetch('data/posts.json');
+                const data = await response.json();
+                const posts = Array.isArray(data) ? data : (data.posts || []);
+                const site = Array.isArray(data) ? null : data.site;
+                const baseUrl = resolveBaseUrl(site);
+                
+                const post = posts.find(p => p.slug === slug);
+                
+                if (!post) {
+                    document.getElementById('blog-post').innerHTML = `
+                        <div class="card">
+                            <h2>Yazı bulunamadı</h2>
+                            <p>Aradığınız blog yazısı mevcut değil.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Sayfa başlığını güncelle
+                document.title = `${post.title} - ${(site?.name || 'Dijital Oyun Hakları')}`;
+                
+                // Meta description güncelle
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) {
+                    metaDesc.setAttribute('content', post.excerpt);
+                }
+
+                const canonicalUrl = post.canonicalUrl || `${baseUrl}/posts/${encodeURIComponent(post.slug)}.html`;
+                setCanonical(canonicalUrl);
+                setProperty('og:title', post.title);
+                setProperty('og:description', post.excerpt);
+                setProperty('og:url', canonicalUrl);
+                setProperty('article:published_time', post.date);
+                setMeta('twitter:title', post.title);
+                setMeta('twitter:description', post.excerpt);
+                setMeta('author', post.author);
+
+                const ogImage = post.ogImage || post.coverImage || site?.defaultOgImage || site?.defaultCoverImage || '';
+                if (ogImage) {
+                    setProperty('og:image', ogImage);
+                    setMeta('twitter:card', 'summary_large_image');
+                }
+
+                const schema = {
+                    "@context": "https://schema.org",
+                    "@type": post.category === 'haber' ? "NewsArticle" : "Article",
+                    "headline": post.title,
+                    "datePublished": post.date,
+                    "dateModified": post.updated || post.date,
+                    "author": {
+                        "@type": "Person",
+                        "name": post.author
+                    },
+                    "publisher": {
+                        "@type": "Organization",
+                        "name": site?.name || "Dijital Oyun Hakları"
+                    },
+                    "description": post.excerpt,
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": canonicalUrl
+                    }
+                };
+                if (ogImage) schema.image = ogImage;
+                const schemaTag = document.getElementById('post-schema');
+                if (schemaTag) {
+                    schemaTag.textContent = JSON.stringify(schema);
+                }
+
+                const breadcrumb = {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Anasayfa", "item": `${baseUrl}/` },
+                        { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${baseUrl}/blog.html` },
+                        { "@type": "ListItem", "position": 3, "name": post.title, "item": canonicalUrl }
+                    ]
+                };
+                const bcTag = document.createElement('script');
+                bcTag.type = 'application/ld+json';
+                bcTag.textContent = JSON.stringify(breadcrumb);
+                document.head.appendChild(bcTag);
+
+                const contentContainer = document.createElement('div');
+                contentContainer.innerHTML = post.content;
+                contentContainer.querySelectorAll('img').forEach(img => {
+                    if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+                    if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+                });
+
+                document.getElementById('blog-post').innerHTML = `
+                    <div class="blog-post-header">
+                        <h1>${post.title}</h1>
+                        <div class="blog-meta">${formatDate(post.date)} • ${post.author} • <span class="blog-category">${post.category || 'genel'}</span></div>
+                    </div>
+                    ${post.coverImage ? `<div class="blog-cover"><img src="${post.coverImage}" alt="${post.title}" loading="lazy" decoding="async"></div>` : ''}
+                    <div class="blog-post-content">
+                        ${contentContainer.innerHTML}
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Blog yazısı yüklenirken hata:', error);
+                document.getElementById('blog-post').innerHTML = `
+                    <div class="card">
+                        <p>Yazı yüklenirken bir hata oluştu.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('tr-TR', options);
+        }
+
+        // Sayfa yüklendiğinde blog yazısını getir
+        document.addEventListener('DOMContentLoaded', loadPost);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Yönetim</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+    <style>
+        .admin-container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .admin-login { max-width: 400px; margin: 4rem auto; padding: 2rem; background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border); }
+        .admin-login h2 { text-align: center; margin-bottom: 1.5rem; }
+        .hidden { display: none !important; }
+        .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; flex-wrap: wrap; }
+        .admin-tabs button { background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-primary); padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+        .admin-tabs button.active { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .admin-post-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-tertiary); border-radius: 8px; margin-bottom: 0.75rem; gap: 1rem; flex-wrap: wrap; }
+        .admin-post-info h4 { margin: 0 0 0.25rem 0; font-size: 1rem; }
+        .admin-post-info span { font-size: 0.8rem; color: var(--text-secondary); }
+        .admin-post-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .btn-small { padding: 0.4rem 0.8rem !important; font-size: 0.8rem !important; }
+        .btn-danger { background: var(--danger) !important; border-color: var(--danger) !important; }
+        .alert { padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .alert-success { background: rgba(63, 185, 80, 0.15); border: 1px solid var(--success); color: var(--success); }
+        .alert-error { background: rgba(248, 81, 73, 0.15); border: 1px solid var(--danger); color: var(--danger); }
+        .alert-warning { background: rgba(255, 193, 7, 0.15); border: 1px solid #ffc107; color: #ffc107; }
+        .alert-info { background: rgba(88, 166, 255, 0.15); border: 1px solid var(--accent); color: var(--accent); }
+        .lockout-info { text-align: center; color: var(--danger); font-weight: bold; margin: 1rem 0; }
+        .security-info { font-size: 0.75rem; color: var(--text-secondary); text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+        .seo-section { background: var(--bg-tertiary); padding: 1rem; border-radius: 8px; margin-top: 1rem; }
+        .seo-section h4 { margin: 0 0 1rem 0; font-size: 0.9rem; color: var(--accent); }
+        .char-count { font-size: 0.75rem; color: var(--text-secondary); text-align: right; }
+        .char-count.warning { color: #ffc107; }
+        .char-count.danger { color: var(--danger); }
+        .help-text { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem; }
+        .pill { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--bg-tertiary); border: 1px solid var(--border); font-size: 0.75rem; color: var(--text-secondary); }
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+        .stat-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; text-align: center; }
+        .stat-box strong { display: block; font-size: 1.2rem; color: var(--accent); }
+        .stat-box span { font-size: 0.8rem; color: var(--text-secondary); }
+        .seo-metric { display: flex; justify-content: space-between; align-items: center; margin: 0.4rem 0; font-size: 0.85rem; }
+        .seo-metric span { color: var(--text-secondary); }
+        .seo-metric strong { color: var(--text-primary); }
+        .editor-toolbar { display: flex; gap: 0.3rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+        .editor-toolbar button { background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-secondary); padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .file-upload { border: 2px dashed var(--border); border-radius: 8px; padding: 2rem; text-align: center; margin-bottom: 1rem; cursor: pointer; }
+        .file-upload:hover { border-color: var(--accent); background: var(--bg-tertiary); }
+    </style>
+</head>
+<body>
+    <main class="admin-container">
+        <div id="login-screen" class="admin-login">
+            <h2>🔐 Giriş</h2>
+            <div id="login-alert"></div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" required placeholder="••••••••" autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Giriş</button>
+            </form>
+            <div class="security-info">
+                <p>🔒 3 başarısız denemede 5 dakika kilitlenir</p>
+            </div>
+        </div>
+
+        <div id="admin-panel" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <h1 style="margin: 0;">📝 Blog Yönetimi</h1>
+                <button class="btn btn-secondary btn-small" onclick="logout()">Çıkış</button>
+            </div>
+            <div id="admin-alert"></div>
+            <div class="alert alert-info">
+                <strong>📥 Nasıl Çalışır:</strong> Yazı ekle/düzenle → "Paket İndir" → İndirilen dosyaları cPanel'de doğru konuma yükle.
+                <div class="help-text" style="margin-top: 0.5rem;">
+                    <span class="pill">/data/posts.json</span>
+                    <span class="pill">/sitemap.xml</span>
+                    <span class="pill">/sitemap-index.xml</span>
+                    <span class="pill">/rss.xml</span>
+                    <span class="pill">/atom.xml</span>
+                    <span class="pill">/feed.json</span>
+                    <span class="pill">/posts/&lt;slug&gt;.html</span>
+                    <span class="pill">/redirects/_redirects</span>
+                </div>
+            </div>
+            <div class="admin-tabs">
+                <button class="active" onclick="showTab('posts', this)">📋 Yazılar</button>
+                <button onclick="showTab('new', this)">➕ Yeni Yazı</button>
+                <button onclick="showTab('import', this)">📤 İçe Aktar</button>
+                <button onclick="showTab('seo', this)">📈 SEO & Durum</button>
+                <button id="edit-tab" class="hidden" onclick="showTab('edit', this)">✏️ Düzenle</button>
+            </div>
+            <div id="tab-posts" class="tab-content active">
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn btn-primary" onclick="downloadPackageZip()">📦 Paket İndir (ZIP)</button>
+                    <button class="btn btn-secondary" onclick="downloadAllFiles()">📁 Tüm Dosyaları İndir</button>
+                    <button class="btn btn-secondary" onclick="downloadPosts()">📥 posts.json İndir</button>
+                </div>
+                <div id="posts-list"></div>
+            </div>
+            <div id="tab-new" class="tab-content">
+                <form id="new-post-form">
+                    <div class="form-group">
+                        <label for="new-title">Başlık *</label>
+                        <input type="text" id="new-title" required placeholder="Dikkat çekici bir başlık" maxlength="70">
+                        <div class="char-count"><span id="new-title-count">0</span>/70</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-slug">URL Slug *</label>
+                        <input type="text" id="new-slug" required placeholder="ornek-yazi-basligi">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-excerpt">Meta Açıklama *</label>
+                        <textarea id="new-excerpt" required placeholder="Arama sonuçlarında görünecek..." rows="2" maxlength="160"></textarea>
+                        <div class="char-count"><span id="new-excerpt-count">0</span>/160</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="new-category">Kategori</label>
+                            <select id="new-category">
+                                <option value="genel">Genel</option>
+                                <option value="haber">Haber</option>
+                                <option value="rehber">Rehber</option>
+                                <option value="analiz">Analiz</option>
+                                <option value="linux">Linux</option>
+                                <option value="tuketici-haklari">Tüketici Hakları</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-author">Yazar</label>
+                            <input type="text" id="new-author" value="Site ekibi">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="new-date">Tarih *</label>
+                            <input type="date" id="new-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-updated">Güncelleme</label>
+                            <input type="date" id="new-updated">
+                            <div class="help-text">Boşsa tarih ile aynı kabul edilir.</div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="new-cover">Kapak Görseli URL</label>
+                            <input type="url" id="new-cover" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-og-image">OG/Twitter Görseli URL</label>
+                            <input type="url" id="new-og-image" placeholder="https://...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-tags">Etiketler (virgülle)</label>
+                        <input type="text" id="new-tags" placeholder="drm, steam, linux">
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="new-featured"> Öne çıkan yazı</label>
+                    </div>
+                    <div class="form-group">
+                        <label>İçerik * (HTML)</label>
+                        <div class="editor-toolbar">
+                            <button type="button" onclick="insertTag('new-content', 'p')">P</button>
+                            <button type="button" onclick="insertTag('new-content', 'h2')">H2</button>
+                            <button type="button" onclick="insertTag('new-content', 'h3')">H3</button>
+                            <button type="button" onclick="insertTag('new-content', 'strong')">B</button>
+                            <button type="button" onclick="insertTag('new-content', 'em')">I</button>
+                            <button type="button" onclick="insertList('new-content')">UL</button>
+                            <button type="button" onclick="insertLink('new-content')">Link</button>
+                        </div>
+                        <textarea id="new-content" required placeholder="<p>Yazı içeriği...</p>" rows="10"></textarea>
+                    </div>
+                    <div class="seo-section">
+                        <h4>🔍 Google Önizleme</h4>
+                        <div style="background: #fff; padding: 1rem; border-radius: 4px; font-family: Arial;">
+                            <div style="color: #1a0dab; font-size: 18px;" id="seo-title">Başlık</div>
+                            <div style="color: #006621; font-size: 14px;" id="seo-url">dijitaloyunhaklari.org/posts/<span id="seo-slug">slug</span>.html</div>
+                            <div style="color: #545454; font-size: 13px;"><span id="seo-date">2026-01-31</span> — <span id="seo-desc">Açıklama...</span></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">Ekle & İndir</button>
+                    </div>
+                </form>
+            </div>
+            <div id="tab-import" class="tab-content">
+                <div class="card">
+                    <h3>📤 posts.json Yükle</h3>
+                    <p>Mevcut posts.json dosyanızı yükleyerek düzenlemeye devam edebilirsiniz.</p>
+                    <div class="file-upload" onclick="document.getElementById('file-input').click()">
+                        <p>📁 Dosya seçmek için tıklayın veya sürükleyip bırakın</p>
+                    </div>
+                    <input type="file" id="file-input" accept=".json" style="display: none;" onchange="importFile(event)">
+                </div>
+                <div class="card" style="margin-top: 1rem;">
+                    <h3>🧩 Paket ZIP Yükle</h3>
+                    <p>İndirilen paket ZIP içinden <code>data/posts.json</code> veya <code>posts.json</code> otomatik alınır.</p>
+                    <div class="file-upload" onclick="document.getElementById('zip-input').click()">
+                        <p>📦 ZIP dosyası seçmek için tıklayın</p>
+                    </div>
+                    <input type="file" id="zip-input" accept=".zip" style="display: none;" onchange="importZip(event)">
+                </div>
+            </div>
+            <div id="tab-seo" class="tab-content">
+                <div class="card">
+                    <h3>⚙️ Site Ayarları</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="site-base-url">Site Base URL *</label>
+                            <input type="url" id="site-base-url" placeholder="https://dijitaloyunhaklari.org" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="site-name">Site Adı *</label>
+                            <input type="text" id="site-name" placeholder="Dijital Oyun Hakları" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="site-description">Site Açıklaması</label>
+                        <input type="text" id="site-description" placeholder="Dijital oyun hakları hakkında haber ve analizler">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="site-default-author">Varsayılan Yazar</label>
+                            <input type="text" id="site-default-author" placeholder="Site ekibi">
+                        </div>
+                        <div class="form-group">
+                            <label for="site-twitter">Twitter/X Site</label>
+                            <input type="text" id="site-twitter" placeholder="@dijitaloyunhaklari">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="site-default-og">Varsayılan OG Görseli</label>
+                            <input type="url" id="site-default-og" placeholder="https://.../og.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label for="site-default-cover">Varsayılan Kapak Görseli</label>
+                            <input type="url" id="site-default-cover" placeholder="https://.../cover.jpg">
+                        </div>
+                    </div>
+                    <div class="help-text">Ayarlar tarayıcıda saklanır ve export paketine yazılır.</div>
+                </div>
+                <div class="card">
+                    <h3>📊 İçerik Özeti</h3>
+                    <div class="admin-stats">
+                        <div class="stat-box"><strong id="stat-total">0</strong><span>Toplam Yazı</span></div>
+                        <div class="stat-box"><strong id="stat-featured">0</strong><span>Öne Çıkan</span></div>
+                        <div class="stat-box"><strong id="stat-last">-</strong><span>Son Güncelleme</span></div>
+                        <div class="stat-box"><strong id="stat-cats">0</strong><span>Kategori</span></div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 1rem;">
+                    <h3>✅ SEO Kontrol Listesi</h3>
+                    <ul>
+                        <li>Başlık 35–65 karakter</li>
+                        <li>Meta açıklama 120–160 karakter</li>
+                        <li>Slug kısa ve anahtar kelime içersin</li>
+                        <li>H2/H3 hiyerarşisi kullan</li>
+                        <li>İçerikte 300+ kelime hedefle</li>
+                        <li>Güvenilir dış linkler ekle</li>
+                    </ul>
+                </div>
+                <div class="card" style="margin-top: 1rem;">
+                    <h3>🔎 Hızlı SEO Analizi</h3>
+                    <div class="seo-metric"><span>Başlık Uzunluğu</span><strong id="metric-title">0</strong></div>
+                    <div class="seo-metric"><span>Açıklama Uzunluğu</span><strong id="metric-desc">0</strong></div>
+                    <div class="seo-metric"><span>İçerik Kelime Sayısı</span><strong id="metric-words">0</strong></div>
+                    <div class="seo-metric"><span>Etiket Sayısı</span><strong id="metric-tags">0</strong></div>
+                    <div class="seo-metric"><span>H2/H3 Başlık</span><strong id="metric-headings">-</strong></div>
+                    <div class="seo-metric"><span>İç Link</span><strong id="metric-internal">-</strong></div>
+                    <div class="seo-metric"><span>Görsel ALT</span><strong id="metric-images">-</strong></div>
+                    <div class="seo-metric"><span>Slug Uzunluğu</span><strong id="metric-slug">-</strong></div>
+                    <div class="seo-metric"><span>Öneri</span><strong id="metric-tip">-</strong></div>
+                </div>
+            </div>
+            <div id="tab-edit" class="tab-content">
+                <form id="edit-post-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-group">
+                        <label for="edit-title">Başlık *</label>
+                        <input type="text" id="edit-title" required maxlength="70">
+                        <div class="char-count"><span id="edit-title-count">0</span>/70</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-slug">URL Slug *</label>
+                        <input type="text" id="edit-slug" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-excerpt">Meta Açıklama *</label>
+                        <textarea id="edit-excerpt" required rows="2" maxlength="160"></textarea>
+                        <div class="char-count"><span id="edit-excerpt-count">0</span>/160</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="edit-category">Kategori</label>
+                            <select id="edit-category">
+                                <option value="genel">Genel</option>
+                                <option value="haber">Haber</option>
+                                <option value="rehber">Rehber</option>
+                                <option value="analiz">Analiz</option>
+                                <option value="linux">Linux</option>
+                                <option value="tuketici-haklari">Tüketici Hakları</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-author">Yazar</label>
+                            <input type="text" id="edit-author" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-date">Tarih</label>
+                            <input type="date" id="edit-date" required>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="edit-updated">Güncelleme</label>
+                            <input type="date" id="edit-updated">
+                            <div class="help-text">Boşsa tarih ile aynı kabul edilir.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-cover">Kapak Görseli URL</label>
+                            <input type="url" id="edit-cover" placeholder="https://...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-og-image">OG/Twitter Görseli URL</label>
+                        <input type="url" id="edit-og-image" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-tags">Etiketler</label>
+                        <input type="text" id="edit-tags">
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="edit-featured"> Öne çıkan</label>
+                    </div>
+                    <div class="form-group">
+                        <label>İçerik *</label>
+                        <div class="editor-toolbar">
+                            <button type="button" onclick="insertTag('edit-content', 'p')">P</button>
+                            <button type="button" onclick="insertTag('edit-content', 'h2')">H2</button>
+                            <button type="button" onclick="insertTag('edit-content', 'h3')">H3</button>
+                            <button type="button" onclick="insertTag('edit-content', 'strong')">B</button>
+                            <button type="button" onclick="insertTag('edit-content', 'em')">I</button>
+                            <button type="button" onclick="insertList('edit-content')">UL</button>
+                            <button type="button" onclick="insertLink('edit-content')">Link</button>
+                        </div>
+                        <textarea id="edit-content" required rows="10"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="submit" class="btn btn-primary">Kaydet & İndir</button>
+                        <button type="button" class="btn btn-secondary" onclick="showTab('posts', document.querySelector('.admin-tabs button'))">İptal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let posts = [];
+        const POSTS_VERSION = 2;
+        const SITE_CONFIG_KEY = 'site_config_v2';
+
+        const DEFAULT_SITE_CONFIG = {
+            baseUrl: 'https://dijitaloyunhaklari.org',
+            siteName: 'Dijital Oyun Hakları',
+            siteDescription: 'Dijital oyun hakları hakkında haber, analiz ve rehberler.',
+            defaultAuthor: 'Site ekibi',
+            twitterSite: '',
+            defaultOgImage: '',
+            defaultCoverImage: ''
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            restoreAdminSession();
+            if (location.protocol === 'file:') {
+                showAlert('login-alert', 'Paneli file:// ile açmayın. Lütfen site alan adı/localhost üzerinden açın.', 'warning');
+            }
+            initSiteConfig();
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            document.getElementById('new-post-form').addEventListener('submit', handleNewPost);
+            document.getElementById('edit-post-form').addEventListener('submit', handleEditPost);
+            setupCharCounter('new-title', 'new-title-count');
+            setupCharCounter('new-excerpt', 'new-excerpt-count');
+            setupCharCounter('edit-title', 'edit-title-count');
+            setupCharCounter('edit-excerpt', 'edit-excerpt-count');
+            ['new-title', 'new-slug', 'new-excerpt'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateSEO);
+            });
+            ['new-title', 'new-excerpt', 'new-content', 'new-tags', 'new-slug'].forEach(id => {
+                document.getElementById(id).addEventListener('input', () => updateSEOMetrics('new'));
+            });
+            ['edit-title', 'edit-excerpt', 'edit-content', 'edit-tags', 'edit-slug'].forEach(id => {
+                document.getElementById(id).addEventListener('input', () => updateSEOMetrics('edit'));
+            });
+            document.getElementById('new-title').addEventListener('input', e => {
+                const slug = ensureUniqueSlug(createSlug(e.target.value));
+                document.getElementById('new-slug').value = slug;
+                updateSEO();
+                updateSEOMetrics('new');
+            });
+            document.getElementById('new-date').addEventListener('input', updateSEO);
+            document.getElementById('new-slug').addEventListener('blur', e => {
+                const slug = ensureUniqueSlug(createSlug(e.target.value));
+                document.getElementById('new-slug').value = slug;
+                updateSEO();
+            });
+            document.getElementById('edit-slug').addEventListener('blur', e => {
+                const currentId = parseInt(document.getElementById('edit-id').value || '0');
+                const slug = ensureUniqueSlug(createSlug(e.target.value), currentId);
+                document.getElementById('edit-slug').value = slug;
+            });
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('new-date').value = today;
+            document.getElementById('new-updated').value = today;
+            document.querySelectorAll('.file-upload').forEach(zone => {
+                zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = 'var(--accent)'; });
+                zone.addEventListener('dragleave', () => { zone.style.borderColor = ''; });
+                zone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    zone.style.borderColor = '';
+                    const file = e.dataTransfer.files[0];
+                    if (!file) return;
+                    if (file.name.endsWith('.zip')) {
+                        handleZipImport(file);
+                    } else {
+                        handleFileImport(file);
+                    }
+                });
+            });
+        });
+
+        async function restoreAdminSession() {
+            try {
+                const res = await fetch('/api/admin/status');
+                if (!res.ok) throw new Error();
+                const state = await res.json();
+                if (state.authenticated) showAdminPanel();
+                if (!state.configured) {
+                    showAlert('login-alert', 'İlk yönetici sunucu terminalinden oluşturulmalı.', 'warning');
+                }
+            } catch {
+                showAlert('login-alert', 'Yönetim servisine ulaşılamadı.', 'error');
+            }
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const input = document.getElementById('password');
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: input.value })
+                });
+                const result = await res.json();
+                if (res.ok && result.success) showAdminPanel();
+                else showAlert('login-alert', result.error || 'Giriş yapılamadı.', 'error');
+            } catch {
+                showAlert('login-alert', 'Yönetim servisine ulaşılamadı.', 'error');
+            } finally {
+                input.value = '';
+            }
+        }
+
+        async function logout() {
+            try {
+                const res = await fetch('/api/admin/logout', { method: 'POST' });
+                if (!res.ok) throw new Error();
+                location.reload();
+            } catch {
+                window.alert('Oturum kapatılamadı. Tekrar deneyin.');
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-panel').classList.remove('hidden');
+            loadPosts();
+        }
+
+        async function loadPosts() {
+            try {
+                const res = await fetch('data/posts.json?t=' + Date.now());
+                const data = await res.json();
+                posts = Array.isArray(data) ? data : (data.posts || []);
+            } catch {
+                posts = [];
+            }
+            renderPosts();
+            updateDashboard();
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('posts-list');
+            if (!posts.length) {
+                container.innerHTML = '<div class="admin-post-item"><p>Henüz yazı yok.</p></div>';
+                return;
+            }
+            const sorted = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
+            container.innerHTML = sorted.map(post => `
+                <div class="admin-post-item">
+                    <div class="admin-post-info">
+                        <h4>${escapeHtml(post.title)} ${post.featured ? '⭐' : ''}</h4>
+                        <span>${formatDate(post.date)} • ${escapeHtml(post.author)} • ${post.category || 'genel'}</span>
+                    </div>
+                    <div class="admin-post-actions">
+                        <a href="posts/${post.slug}.html" target="_blank" class="btn btn-small btn-secondary">Görüntüle</a>
+                        <button class="btn btn-small btn-primary" onclick="editPost(${post.id})">Düzenle</button>
+                        <button class="btn btn-small btn-danger" onclick="deletePost(${post.id})">Sil</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showTab(tab, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-tabs button').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            if (btn) btn.classList.add('active');
+            if (tab === 'posts') document.getElementById('edit-tab').classList.add('hidden');
+            if (tab === 'seo') updateSEOMetrics(lastSEOSource);
+        }
+
+        function handleNewPost(e) {
+            e.preventDefault();
+            const config = getSiteConfig();
+            const newPost = {
+                id: posts.length > 0 ? Math.max(...posts.map(p => p.id)) + 1 : 1,
+                title: document.getElementById('new-title').value,
+                slug: ensureUniqueSlug(document.getElementById('new-slug').value),
+                excerpt: document.getElementById('new-excerpt').value,
+                content: document.getElementById('new-content').value,
+                category: document.getElementById('new-category').value,
+                author: document.getElementById('new-author').value || config.defaultAuthor,
+                tags: document.getElementById('new-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+                featured: document.getElementById('new-featured').checked,
+                date: document.getElementById('new-date').value || new Date().toISOString().split('T')[0],
+                updated: document.getElementById('new-updated').value || document.getElementById('new-date').value || new Date().toISOString().split('T')[0],
+                coverImage: document.getElementById('new-cover').value.trim(),
+                ogImage: document.getElementById('new-og-image').value.trim()
+            };
+            if (posts.some(p => p.slug === newPost.slug)) {
+                showAlert('admin-alert', 'Bu slug zaten kullanılıyor!', 'error');
+                return;
+            }
+            posts.push(newPost);
+            downloadPosts();
+            document.getElementById('new-post-form').reset();
+            document.getElementById('new-author').value = config.defaultAuthor || 'Site ekibi';
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('new-date').value = today;
+            document.getElementById('new-updated').value = today;
+            showAlert('admin-alert', 'Yazı eklendi!', 'success');
+            showTab('posts', document.querySelector('.admin-tabs button'));
+            renderPosts();
+            updateDashboard();
+        }
+
+        function editPost(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+            document.getElementById('edit-id').value = post.id;
+            document.getElementById('edit-title').value = post.title;
+            document.getElementById('edit-slug').value = post.slug;
+            document.getElementById('edit-excerpt').value = post.excerpt;
+            document.getElementById('edit-content').value = post.content;
+            document.getElementById('edit-category').value = post.category || 'genel';
+            document.getElementById('edit-author').value = post.author;
+            document.getElementById('edit-date').value = post.date;
+            document.getElementById('edit-updated').value = post.updated || post.date;
+            document.getElementById('edit-cover').value = post.coverImage || '';
+            document.getElementById('edit-og-image').value = post.ogImage || '';
+            document.getElementById('edit-tags').value = (post.tags || []).join(', ');
+            document.getElementById('edit-featured').checked = post.featured || false;
+            document.getElementById('edit-tab').classList.remove('hidden');
+            showTab('edit', document.getElementById('edit-tab'));
+            updateSEOMetrics('edit');
+        }
+
+        function handleEditPost(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('edit-id').value);
+            const idx = posts.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const newSlug = ensureUniqueSlug(document.getElementById('edit-slug').value, id);
+            if (posts.some(p => p.slug === newSlug && p.id !== id)) {
+                showAlert('admin-alert', 'Bu slug zaten kullanılıyor!', 'error');
+                return;
+            }
+            posts[idx] = {
+                ...posts[idx],
+                title: document.getElementById('edit-title').value,
+                slug: newSlug,
+                excerpt: document.getElementById('edit-excerpt').value,
+                content: document.getElementById('edit-content').value,
+                category: document.getElementById('edit-category').value,
+                author: document.getElementById('edit-author').value,
+                date: document.getElementById('edit-date').value,
+                updated: document.getElementById('edit-updated').value || document.getElementById('edit-date').value,
+                tags: document.getElementById('edit-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+                featured: document.getElementById('edit-featured').checked,
+                coverImage: document.getElementById('edit-cover').value.trim(),
+                ogImage: document.getElementById('edit-og-image').value.trim()
+            };
+            downloadPosts();
+            showAlert('admin-alert', 'Yazı güncellendi!', 'success');
+            showTab('posts', document.querySelector('.admin-tabs button'));
+            renderPosts();
+            updateDashboard();
+        }
+
+        function deletePost(id) {
+            if (!confirm('Bu yazıyı silmek istediğinizden emin misiniz?')) return;
+            posts = posts.filter(p => p.id !== id);
+            downloadPosts();
+            showAlert('admin-alert', 'Yazı silindi!', 'success');
+            renderPosts();
+            updateDashboard();
+        }
+
+        function downloadPosts() {
+            const json = JSON.stringify(buildPostsPayload(), null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'posts.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function importFile(e) {
+            const file = e.target.files[0];
+            if (file) handleFileImport(file);
+        }
+
+        function importZip(e) {
+            const file = e.target.files[0];
+            if (file) handleZipImport(file);
+        }
+
+        async function handleZipImport(file) {
+            if (typeof JSZip === 'undefined') {
+                showAlert('admin-alert', 'ZIP kütüphanesi yüklenemedi.', 'error');
+                return;
+            }
+            try {
+                const zip = await JSZip.loadAsync(file);
+                const candidate = zip.file('data/posts.json') || zip.file('posts.json');
+                if (!candidate) {
+                    showAlert('admin-alert', 'ZIP içinde posts.json bulunamadı.', 'error');
+                    return;
+                }
+                const content = await candidate.async('string');
+                const data = JSON.parse(content);
+                posts = Array.isArray(data) ? data : (data.posts || []);
+                if (!Array.isArray(data) && data.site) {
+                    saveSiteConfig({ ...getSiteConfig(), ...data.site });
+                    initSiteConfig();
+                }
+                showAlert('admin-alert', `${posts.length} yazı yüklendi!`, 'success');
+                showTab('posts', document.querySelector('.admin-tabs button'));
+                renderPosts();
+                updateDashboard();
+            } catch (err) {
+                showAlert('admin-alert', 'ZIP okuma hatası.', 'error');
+            }
+        }
+
+        function handleFileImport(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    posts = Array.isArray(data) ? data : (data.posts || []);
+                    if (!Array.isArray(data) && data.site) {
+                        saveSiteConfig({ ...getSiteConfig(), ...data.site });
+                        initSiteConfig();
+                    }
+                    showAlert('admin-alert', `${posts.length} yazı yüklendi!`, 'success');
+                    showTab('posts', document.querySelector('.admin-tabs button'));
+                    renderPosts();
+                    updateDashboard();
+                } catch {
+                    showAlert('admin-alert', 'Geçersiz JSON dosyası!', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function setupCharCounter(inputId, counterId) {
+            const input = document.getElementById(inputId);
+            const counter = document.getElementById(counterId);
+            input.addEventListener('input', () => { counter.textContent = input.value.length; });
+        }
+
+        function updateSEO() {
+            const config = getSiteConfig();
+            const title = document.getElementById('new-title').value || 'Başlık';
+            const slug = document.getElementById('new-slug').value || 'slug';
+            const desc = document.getElementById('new-excerpt').value || 'Açıklama...';
+            const date = document.getElementById('new-date').value || new Date().toISOString().split('T')[0];
+            const baseUrl = (config.baseUrl || '').replace(/\/$/, '');
+
+            document.getElementById('seo-title').textContent = title;
+            document.getElementById('seo-slug').textContent = slug;
+            document.getElementById('seo-desc').textContent = desc;
+            document.getElementById('seo-date').textContent = date;
+            document.getElementById('seo-url').textContent = `${baseUrl.replace(/^https?:\/\//, '')}/posts/${slug}.html`;
+        }
+
+        let lastSEOSource = 'new';
+
+        function updateSEOMetrics(source) {
+            lastSEOSource = source || lastSEOSource;
+            const prefix = lastSEOSource;
+            const title = document.getElementById(`${prefix}-title`)?.value || '';
+            const desc = document.getElementById(`${prefix}-excerpt`)?.value || '';
+            const content = document.getElementById(`${prefix}-content`)?.value || '';
+            const tags = document.getElementById(`${prefix}-tags`)?.value || '';
+            const slug = document.getElementById(`${prefix}-slug`)?.value || '';
+
+            const plainContent = content.replace(/<[^>]*>/g, ' ');
+            const words = plainContent.trim().split(/\s+/).filter(Boolean).length;
+            const tagCount = tags.split(',').map(t => t.trim()).filter(Boolean).length;
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(content || '<div></div>', 'text/html');
+            const hasH2 = doc.querySelector('h2') !== null;
+            const hasH3 = doc.querySelector('h3') !== null;
+            const links = Array.from(doc.querySelectorAll('a[href]'));
+            const imgs = Array.from(doc.querySelectorAll('img'));
+
+            const baseUrl = (getSiteConfig().baseUrl || '').replace(/\/$/, '');
+            const hasInternal = links.some(l => {
+                const href = l.getAttribute('href') || '';
+                return href.startsWith('/') || (baseUrl && href.startsWith(baseUrl));
+            });
+
+            const imagesWithAlt = imgs.filter(img => (img.getAttribute('alt') || '').trim().length > 0).length;
+            const imagesOk = imgs.length === 0 ? 'Yok' : `${imagesWithAlt}/${imgs.length}`;
+
+            document.getElementById('metric-title').textContent = `${title.length} karakter`;
+            document.getElementById('metric-desc').textContent = `${desc.length} karakter`;
+            document.getElementById('metric-words').textContent = `${words} kelime`;
+            document.getElementById('metric-tags').textContent = `${tagCount} etiket`;
+            document.getElementById('metric-headings').textContent = hasH2 || hasH3 ? 'Var' : 'Yok';
+            document.getElementById('metric-internal').textContent = hasInternal ? 'Var' : 'Yok';
+            document.getElementById('metric-images').textContent = imagesOk;
+            document.getElementById('metric-slug').textContent = `${slug.length} karakter`;
+
+            const titleOk = title.length >= 35 && title.length <= 65;
+            const descOk = desc.length >= 120 && desc.length <= 160;
+            const wordsOk = words >= 300;
+            const slugOk = slug.length > 0 && slug.length <= 80;
+            const headingsOk = hasH2 || hasH3;
+            const internalOk = hasInternal;
+            const imagesAltOk = imgs.length === 0 || imagesWithAlt === imgs.length;
+            const tip = titleOk && descOk && wordsOk && slugOk && headingsOk && internalOk && imagesAltOk ? 'İyi' : 'Geliştir';
+            document.getElementById('metric-tip').textContent = tip;
+        }
+
+        function updateDashboard() {
+            const total = posts.length;
+            const featured = posts.filter(p => p.featured).length;
+            const last = posts.length ? formatDate(posts.reduce((a, b) => new Date(a.date) > new Date(b.date) ? a : b).date) : '-';
+            const categories = new Set(posts.map(p => p.category || 'genel')).size;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-featured').textContent = featured;
+            document.getElementById('stat-last').textContent = last;
+            document.getElementById('stat-cats').textContent = categories;
+        }
+
+        function getSiteConfig() {
+            const stored = localStorage.getItem(SITE_CONFIG_KEY);
+            return stored ? { ...DEFAULT_SITE_CONFIG, ...JSON.parse(stored) } : { ...DEFAULT_SITE_CONFIG };
+        }
+
+        function saveSiteConfig(config) {
+            localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(config));
+        }
+
+        function initSiteConfig() {
+            const config = getSiteConfig();
+            document.getElementById('site-base-url').value = config.baseUrl;
+            document.getElementById('site-name').value = config.siteName;
+            document.getElementById('site-description').value = config.siteDescription;
+            document.getElementById('site-default-author').value = config.defaultAuthor;
+            document.getElementById('site-twitter').value = config.twitterSite;
+            document.getElementById('site-default-og').value = config.defaultOgImage;
+            document.getElementById('site-default-cover').value = config.defaultCoverImage;
+
+            ['site-base-url','site-name','site-description','site-default-author','site-twitter','site-default-og','site-default-cover']
+                .forEach(id => {
+                    document.getElementById(id).addEventListener('input', () => {
+                        const next = {
+                            baseUrl: document.getElementById('site-base-url').value.trim() || DEFAULT_SITE_CONFIG.baseUrl,
+                            siteName: document.getElementById('site-name').value.trim() || DEFAULT_SITE_CONFIG.siteName,
+                            siteDescription: document.getElementById('site-description').value.trim() || DEFAULT_SITE_CONFIG.siteDescription,
+                            defaultAuthor: document.getElementById('site-default-author').value.trim() || DEFAULT_SITE_CONFIG.defaultAuthor,
+                            twitterSite: document.getElementById('site-twitter').value.trim(),
+                            defaultOgImage: document.getElementById('site-default-og').value.trim(),
+                            defaultCoverImage: document.getElementById('site-default-cover').value.trim()
+                        };
+                        saveSiteConfig(next);
+                        updateSEO();
+                    });
+                });
+
+            document.getElementById('new-author').value = config.defaultAuthor || 'Site ekibi';
+        }
+
+        function buildPostsPayload() {
+            const config = getSiteConfig();
+            const now = new Date().toISOString();
+            const baseUrl = (config.baseUrl || '').replace(/\/$/, '');
+
+            const normalized = posts.map(p => {
+                const date = p.date || new Date().toISOString().split('T')[0];
+                const updated = p.updated || date;
+                const slug = p.slug || createSlug(p.title || 'yazi');
+                const canonicalUrl = `${baseUrl}/posts/${slug}.html`;
+                return {
+                    id: p.id,
+                    title: p.title,
+                    slug,
+                    excerpt: p.excerpt,
+                    content: p.content,
+                    category: p.category || 'genel',
+                    tags: Array.isArray(p.tags) ? p.tags : [],
+                    author: p.author || config.defaultAuthor,
+                    featured: !!p.featured,
+                    date,
+                    updated,
+                    coverImage: p.coverImage || config.defaultCoverImage || '',
+                    ogImage: p.ogImage || config.defaultOgImage || '',
+                    canonicalUrl
+                };
+            });
+
+            return {
+                version: POSTS_VERSION,
+                generatedAt: now,
+                site: {
+                    name: config.siteName,
+                    baseUrl: baseUrl,
+                    description: config.siteDescription,
+                    language: 'tr-TR',
+                    defaultAuthor: config.defaultAuthor,
+                    twitterSite: config.twitterSite,
+                    defaultOgImage: config.defaultOgImage,
+                    defaultCoverImage: config.defaultCoverImage
+                },
+                posts: normalized
+            };
+        }
+
+        function downloadAllFiles() {
+            const files = generateAllFiles();
+            files.forEach(file => downloadFile(file.path.split('/').pop(), file.content, file.type));
+            showAlert('admin-alert', 'Dosyalar indirildi. Lütfen doğru klasörlere yükleyin.', 'success');
+        }
+
+        async function downloadPackageZip() {
+            if (typeof JSZip === 'undefined') {
+                showAlert('admin-alert', 'ZIP kütüphanesi yüklenemedi.', 'error');
+                return;
+            }
+            const zip = new JSZip();
+            const files = generateAllFiles();
+            files.forEach(file => {
+                zip.file(file.path, file.content);
+            });
+            const blob = await zip.generateAsync({ type: 'blob' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'site-export.zip';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showAlert('admin-alert', 'ZIP paketi indirildi.', 'success');
+        }
+
+        function downloadFile(filename, content, mime) {
+            const blob = new Blob([content], { type: mime || 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function generateAllFiles() {
+            const payload = buildPostsPayload();
+            const config = payload.site;
+            const baseUrl = config.baseUrl.replace(/\/$/, '');
+            const postsData = payload.posts;
+            const files = [];
+
+            files.push({ path: 'data/posts.json', content: JSON.stringify(payload, null, 2), type: 'application/json' });
+
+            const sitemapBundle = buildSitemapFiles(postsData, baseUrl);
+            sitemapBundle.files.forEach(file => files.push(file));
+            if (sitemapBundle.index) {
+                files.push(sitemapBundle.index);
+            }
+
+            const feeds = buildFeeds(postsData, config);
+            files.push({ path: 'rss.xml', content: feeds.rss, type: 'application/rss+xml' });
+            files.push({ path: 'atom.xml', content: feeds.atom, type: 'application/atom+xml' });
+            files.push({ path: 'feed.json', content: feeds.json, type: 'application/json' });
+
+            const redirects = buildRedirects(postsData);
+            files.push({ path: 'redirects/_redirects', content: redirects.netlify, type: 'text/plain' });
+            files.push({ path: 'redirects/nginx-map.conf', content: redirects.nginx, type: 'text/plain' });
+
+            files.push({
+                path: 'metadata.json',
+                content: JSON.stringify({
+                    name: config.name,
+                    baseUrl: config.baseUrl,
+                    description: config.description,
+                    language: config.language,
+                    feeds: {
+                        rss: `${baseUrl}/rss.xml`,
+                        atom: `${baseUrl}/atom.xml`,
+                        json: `${baseUrl}/feed.json`
+                    },
+                    updatedAt: payload.generatedAt
+                }, null, 2),
+                type: 'application/json'
+            });
+
+            postsData.forEach(post => {
+                files.push({
+                    path: `posts/${post.slug}.html`,
+                    content: buildPostHtml(post, config),
+                    type: 'text/html'
+                });
+            });
+
+            return files;
+        }
+
+        function buildSitemapFiles(postsData, baseUrl) {
+            const today = new Date().toISOString().split('T')[0];
+            const staticUrls = [
+                { loc: `${baseUrl}/`, priority: 1.0, changefreq: 'weekly', lastmod: today },
+                { loc: `${baseUrl}/manifesto.html`, priority: 0.9, changefreq: 'monthly', lastmod: today },
+                { loc: `${baseUrl}/imza-kampanyalari.html`, priority: 0.9, changefreq: 'weekly', lastmod: today },
+                { loc: `${baseUrl}/blog.html`, priority: 0.9, changefreq: 'daily', lastmod: today },
+                { loc: `${baseUrl}/kaynaklar.html`, priority: 0.7, changefreq: 'monthly', lastmod: today },
+                { loc: `${baseUrl}/offline-oyun-linux.html`, priority: 0.7, changefreq: 'monthly', lastmod: today },
+                { loc: `${baseUrl}/yasal-notlar.html`, priority: 0.5, changefreq: 'yearly', lastmod: today },
+                { loc: `${baseUrl}/gizlilik.html`, priority: 0.5, changefreq: 'yearly', lastmod: today }
+            ];
+
+            const urls = [...staticUrls, ...postsData.map(p => ({
+                loc: `${baseUrl}/posts/${p.slug}.html`,
+                lastmod: (p.updated || p.date || today),
+                changefreq: 'monthly',
+                priority: p.featured ? 0.9 : 0.7
+            }))];
+
+            const chunkSize = 1000;
+            const chunks = [];
+            for (let i = 0; i < urls.length; i += chunkSize) {
+                chunks.push(urls.slice(i, i + chunkSize));
+            }
+
+            const files = chunks.map((chunk, idx) => {
+                const name = chunks.length === 1 ? 'sitemap.xml' : `sitemap-${idx + 1}.xml`;
+                const body = chunk.map(u => `    <url>\n        <loc>${escapeXml(u.loc)}</loc>\n        <lastmod>${u.lastmod}</lastmod>\n        <changefreq>${u.changefreq}</changefreq>\n        <priority>${u.priority.toFixed(1)}</priority>\n    </url>`).join('\n');
+                const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`;
+                return { path: name, content: xml, type: 'application/xml' };
+            });
+
+            const items = files.map(file => `    <sitemap>\n        <loc>${escapeXml(baseUrl + '/' + file.path)}</loc>\n        <lastmod>${today}</lastmod>\n    </sitemap>`).join('\n');
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</sitemapindex>`;
+            const index = { path: 'sitemap-index.xml', content: xml, type: 'application/xml' };
+
+            return { files, index };
+        }
+
+        function buildFeeds(postsData, config) {
+            const baseUrl = config.baseUrl.replace(/\/$/, '');
+            const now = new Date().toISOString();
+            const siteTitle = config.name;
+            const siteDesc = config.description;
+
+            const sorted = [...postsData].sort((a, b) => new Date(b.date) - new Date(a.date));
+            const items = sorted.map(p => {
+                const link = `${baseUrl}/posts/${p.slug}.html`;
+                return {
+                    title: p.title,
+                    link,
+                    id: p.id,
+                    description: p.excerpt,
+                    content: p.content,
+                    author: p.author,
+                    category: p.category,
+                    tags: p.tags || [],
+                    pubDate: formatRfc822(p.date),
+                    updated: new Date(p.updated || p.date).toISOString()
+                };
+            });
+
+            const rssItems = items.map(i => `    <item>\n        <title>${escapeXml(i.title)}</title>\n        <link>${escapeXml(i.link)}</link>\n        <guid isPermaLink="true">${escapeXml(i.link)}</guid>\n        <pubDate>${i.pubDate}</pubDate>\n        <description>${escapeXml(i.description)}</description>\n        <category>${escapeXml(i.category)}</category>\n        ${i.tags.map(t => `<category>${escapeXml(t)}</category>`).join('')}\n        <content:encoded><![CDATA[${i.content}]]></content:encoded>\n    </item>`).join('\n');
+
+            const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n  <channel>\n    <title>${escapeXml(siteTitle)}</title>\n    <link>${escapeXml(baseUrl)}</link>\n    <description>${escapeXml(siteDesc)}</description>\n    <language>tr-TR</language>\n    <lastBuildDate>${formatRfc822(now)}</lastBuildDate>\n${rssItems}\n  </channel>\n</rss>`;
+
+            const atomEntries = items.map(i => `  <entry>\n    <title>${escapeXml(i.title)}</title>\n    <link href="${escapeXml(i.link)}"/>\n    <id>${escapeXml(i.link)}</id>\n    <updated>${i.updated}</updated>\n    <summary>${escapeXml(i.description)}</summary>\n    <author><name>${escapeXml(i.author)}</name></author>\n    <content type="html"><![CDATA[${i.content}]]></content>\n  </entry>`).join('\n');
+
+            const atom = `<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n  <title>${escapeXml(siteTitle)}</title>\n  <link href="${escapeXml(baseUrl)}/atom.xml" rel="self"/>\n  <link href="${escapeXml(baseUrl)}"/>\n  <id>${escapeXml(baseUrl)}/</id>\n  <updated>${now}</updated>\n  <subtitle>${escapeXml(siteDesc)}</subtitle>\n${atomEntries}\n</feed>`;
+
+            const feedJson = {
+                version: 'https://jsonfeed.org/version/1.1',
+                title: siteTitle,
+                home_page_url: baseUrl,
+                feed_url: `${baseUrl}/feed.json`,
+                description: siteDesc,
+                language: 'tr-TR',
+                items: items.map(i => ({
+                    id: i.link,
+                    url: i.link,
+                    title: i.title,
+                    content_html: i.content,
+                    summary: i.description,
+                    date_published: new Date(i.pubDate).toISOString(),
+                    date_modified: i.updated,
+                    tags: i.tags,
+                    author: { name: i.author }
+                }))
+            };
+
+            return { rss, atom, json: JSON.stringify(feedJson, null, 2) };
+        }
+
+        function buildRedirects(postsData) {
+            const netlify = postsData.map(p => `/blog-post.html?slug=${p.slug} /posts/${p.slug}.html 301`).join('\n');
+            const mapEntries = postsData.map(p => `    ${p.slug} /posts/${p.slug}.html;`).join('\n');
+            const nginx = `map $arg_slug $post_redirect {\n    default "";\n${mapEntries}\n}\n\nlocation = /blog-post.html {\n    if ($post_redirect != "") {\n        return 301 $post_redirect;\n    }\n}`;
+            return { netlify, nginx };
+        }
+
+        function buildPostHtml(post, config) {
+            const baseUrl = config.baseUrl.replace(/\/$/, '');
+            const canonicalUrl = `${baseUrl}/posts/${post.slug}.html`;
+            const ogImage = post.ogImage || config.defaultOgImage || post.coverImage || config.defaultCoverImage || '';
+            const articleType = post.category === 'haber' ? 'NewsArticle' : 'Article';
+            const content = enhanceContent(post.content || '');
+            const description = post.excerpt || '';
+            const ogImageMeta = ogImage ? `<meta property="og:image" content="${ogImage}">` : '';
+            const twitterSiteMeta = config.twitterSite ? `<meta name="twitter:site" content="${escapeHtml(config.twitterSite)}">` : '';
+            const coverHtml = post.coverImage
+                ? `<div class="blog-cover"><img src="${post.coverImage}" alt="${escapeHtml(post.title)}" loading="lazy" decoding="async"></div>`
+                : '';
+
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": articleType,
+                "headline": post.title,
+                "datePublished": post.date,
+                "dateModified": post.updated || post.date,
+                "author": { "@type": "Person", "name": post.author },
+                "publisher": { "@type": "Organization", "name": config.name },
+                "description": description,
+                "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalUrl }
+            };
+            if (ogImage) schema.image = ogImage;
+
+            const breadcrumbs = {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Anasayfa", "item": `${baseUrl}/` },
+                    { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${baseUrl}/blog.html` },
+                    { "@type": "ListItem", "position": 3, "name": post.title, "item": canonicalUrl }
+                ]
+            };
+
+            return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="${escapeHtml(description)}">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="${escapeHtml(post.author)}">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>${escapeHtml(post.title)} - ${escapeHtml(config.name)}</title>
+    <link rel="canonical" href="${canonicalUrl}">
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="${baseUrl}/rss.xml">
+    <link rel="alternate" type="application/atom+xml" title="Atom" href="${baseUrl}/atom.xml">
+    <link rel="alternate" type="application/feed+json" title="JSON Feed" href="${baseUrl}/feed.json">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="${escapeHtml(post.title)}">
+    <meta property="og:description" content="${escapeHtml(description)}">
+    <meta property="og:url" content="${canonicalUrl}">
+    <meta property="og:site_name" content="${escapeHtml(config.name)}">
+    ${ogImageMeta}
+    <meta name="twitter:card" content="summary${ogImage ? '_large_image' : ''}">
+    ${twitterSiteMeta}
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}<\/script>
+    <script type="application/ld+json">${JSON.stringify(breadcrumbs).replace(/</g, "\\u003c")}<\/script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="logo">🎮 ${escapeHtml(config.name)}</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="../index.html">Anasayfa</a></li>
+                    <li><a href="../manifesto.html">Manifesto</a></li>
+                    <li><a href="../imza-kampanyalari.html">Kampanyalar</a></li>
+                    <li><a href="../kaynaklar.html">Kaynaklar</a></li>
+                    <li><a href="../blog.html" class="active">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <article class="blog-post">
+            <div class="blog-post-header">
+                <h1>${escapeHtml(post.title)}</h1>
+                <div class="blog-meta">${formatDate(post.date)} • ${escapeHtml(post.author)} • <span class="blog-category">${escapeHtml(post.category || 'genel')}</span></div>
+            </div>
+            ${coverHtml}
+            <div class="blog-post-content">${content}</div>
+        </article>
+        <div class="cta-links">
+            <a href="../blog.html" class="btn btn-secondary">← Tüm yazılara dön</a>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Sayfalar</h4>
+                    <a href="../index.html">Anasayfa</a>
+                    <a href="../manifesto.html">Manifesto</a>
+                    <a href="../imza-kampanyalari.html">İmza Kampanyaları</a>
+                    <a href="../linux-kaynaklar.html">Linux Kaynakları</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İçerik</h4>
+                    <a href="../blog.html">Blog</a>
+                    <a href="../kaynaklar.html">Kaynaklar</a>
+                    <a href="../offline-oyun-linux.html">Offline & Linux</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Yasal</h4>
+                    <a href="../yasal-notlar.html">Yasal Notlar</a>
+                    <a href="../gizlilik.html">Gizlilik</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    İletişim
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 dijitaloyunhaklari.org - Tüketici hakları için mücadele <a href=https://markalab.digital target="_blank"><b>Markalab.digital</b></a></p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+    <\/script>
+</body>
+</html>`;
+        }
+
+        function enhanceContent(html) {
+            const doc = new DOMParser().parseFromString(html || '', 'text/html');
+            doc.querySelectorAll('img').forEach(img => {
+                if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+                if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+            });
+            return doc.body.innerHTML;
+        }
+
+        function escapeXml(text) {
+            return (text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+        }
+
+        function formatRfc822(date) {
+            return new Date(date).toUTCString();
+        }
+
+        function createSlug(text) {
+            const map = {'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','Ç':'c','Ğ':'g','İ':'i','Ö':'o','Ş':'s','Ü':'u'};
+            return text.split('').map(c => map[c] || c).join('').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        }
+
+        function ensureUniqueSlug(baseSlug, currentId = null) {
+            if (!baseSlug) return '';
+            let slug = baseSlug;
+            let counter = 2;
+            while (posts.some(p => p.slug === slug && (!currentId || p.id !== currentId))) {
+                slug = `${baseSlug}-${counter}`;
+                counter += 1;
+            }
+            return slug;
+        }
+
+        function formatDate(str) {
+            return new Date(str).toLocaleDateString('tr-TR', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${escapeHtml(message)}</div>`;
+            setTimeout(() => container.innerHTML = '', 6000);
+        }
+
+        function insertTag(id, tag) {
+            const ta = document.getElementById(id);
+            const start = ta.selectionStart, end = ta.selectionEnd;
+            const selected = ta.value.substring(start, end);
+            ta.value = ta.value.substring(0, start) + `<${tag}>${selected}</${tag}>` + ta.value.substring(end);
+            ta.focus();
+        }
+
+        function insertList(id) {
+            const ta = document.getElementById(id);
+            ta.value += '\n<ul>\n  <li>Madde 1</li>\n  <li>Madde 2</li>\n</ul>';
+            ta.focus();
+        }
+
+        function insertLink(id) {
+            const url = prompt('Link URL:');
+            if (!url) return;
+            const text = prompt('Link metni:') || url;
+            const ta = document.getElementById(id);
+            ta.value += `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+            ta.focus();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Sayfa Bulunamadı - Dijital Oyun Hakları</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">🎮 Dijital Oyun Hakları</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="manifesto.html">Manifesto</a></li>
+                    <li><a href="imza-kampanyalari.html">Kampanyalar</a></li>
+                    <li><a href="kaynaklar.html">Kaynaklar</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="error-page">
+            <h1>404</h1>
+            <h2>Sayfa Bulunamadı</h2>
+            <p>Aradığınız sayfa mevcut değil veya taşınmış olabilir.</p>
+            <div class="cta-links" style="justify-content: center;">
+                <a href="index.html" class="btn btn-primary">Anasayfaya Dön</a>
+                <a href="blog.html" class="btn btn-secondary">Blog'a Git</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Sayfalar</h4>
+                    <a href="index.html">Anasayfa</a>
+                    <a href="manifesto.html">Manifesto</a>
+                    <a href="imza-kampanyalari.html">İmza Kampanyaları</a>
+                    <a href="linux-kaynaklar.html">Linux Kaynakları</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İçerik</h4>
+                    <a href="blog.html">Blog</a>
+                    <a href="kaynaklar.html">Kaynaklar</a>
+                    <a href="offline-oyun-linux.html">Offline & Linux</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Yasal</h4>
+                    <a href="yasal-notlar.html">Yasal Notlar</a>
+                    <a href="gizlilik.html">Gizlilik</a>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    İletişim
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 dijitaloyunhaklari.org - Tüketici hakları için mücadele <a href=https://markalab.digital target="_blank"><b>Markalab.digital</b></a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

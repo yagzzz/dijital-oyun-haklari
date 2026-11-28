@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dijitaloyunhaklari.org/sitemap.xml
+Sitemap: https://dijitaloyunhaklari.org/sitemap-index.xml
